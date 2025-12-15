@@ -17,6 +17,8 @@ import me.clip.placeholderapi.PlaceholderAPI;
 public class PlaceholderAnalyzer {
 
     public static String applyPlaceholders(CommandSender p, String str, Object info) {
+        if (p instanceof Player)
+            str = papi((Player) p, str);
         if (info instanceof String)
             str = string(str, (String) info);
         if (info instanceof Player)
@@ -37,8 +39,6 @@ public class PlaceholderAnalyzer {
             str = permNode(str, (PermissionNode) info);
         if (info instanceof RTPWorld)
             str = ints(str, ((RTPWorld) info).getPrice());
-        if (p instanceof Player)
-            str = papi((Player) p, str);
         return str;
     }
 
@@ -59,16 +59,16 @@ public class PlaceholderAnalyzer {
         if (str.contains(Placeholders.COMMAND.name))
             str = str.replace(Placeholders.COMMAND.name, info);
         if (str.contains(Placeholders.PLAYER_NAME.name))
-            str = str.replaceAll(Placeholders.PLAYER_NAME.name, info);
+            str = str.replace(Placeholders.PLAYER_NAME.name, info);
         if (str.contains(Placeholders.WORLD.name))
-            str = str.replaceAll(Placeholders.WORLD.name, info);
+            str = str.replace(Placeholders.WORLD.name, info);
         if (str.contains(Placeholders.COOLDOWN.name))
-            str = str.replaceAll(Placeholders.COOLDOWN.name, info);
+            str = str.replace(Placeholders.COOLDOWN.name, info);
         if (str.contains(Placeholders.CURRENTDVERSION.name))
-            str = str.replaceAll(Placeholders.CURRENTDVERSION.name, info);
+            str = str.replace(Placeholders.CURRENTDVERSION.name, info);
 
         if (str.contains(Placeholders.NEWVERSION.name))
-            str = str.replaceAll(Placeholders.NEWVERSION.name, info);
+            str = str.replace(Placeholders.NEWVERSION.name, info);
         return str;
     }
     private static String location(String str, Location loc) {
