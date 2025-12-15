@@ -91,17 +91,16 @@ public class DatabaseQueue extends SQLite {
             conn = getSQLConnection();
             //ps = conn.prepareStatement("SELECT * FROM " + tables.get(0) + " WHERE ? BETWEEN ? AND ? AND ? BETWEEN ? AND ?");
             ps = conn.prepareStatement("SELECT * FROM " + tables.get(0) + " WHERE "
-                    + COLUMNS.WORLD.name + " = '" + range.getWorld().getName() + "' AND "
-                    + COLUMNS.X.name + " BETWEEN " + range.getXLow() + " AND " + range.getXHigh()
-                    + " AND " + COLUMNS.Z.name + " BETWEEN " + range.getZLow() + " AND " + range.getZHigh()
-                    + " ORDER BY RANDOM() LIMIT " + (QueueGenerator.queueMax + 1)
+                    + COLUMNS.WORLD.name + " = ? AND "
+                    + COLUMNS.X.name + " BETWEEN ? AND ? "
+                    + "AND " + COLUMNS.Z.name + " BETWEEN ? AND ? "
+                    + "ORDER BY RANDOM() LIMIT " + (QueueGenerator.queueMax + 1)
             );
-            /*ps.setString(1, COLUMNS.X.name);
+            ps.setString(1, range.getWorld().getName());
             ps.setInt(2, range.getXLow());
             ps.setInt(3, range.getXHigh());
-            ps.setString(4, COLUMNS.Z.name);
-            ps.setInt(5, range.getZLow());
-            ps.setInt(6, range.getZHigh());*/
+            ps.setInt(4, range.getZLow());
+            ps.setInt(5, range.getZHigh());
 
             //BetterRTP.getInstance().getLogger().info(ps.toString());
             rs = ps.executeQuery();
